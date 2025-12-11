@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Web Poetry – Make Your Poem</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="icon" type="image/png" href="assets/logo.png" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- 뿌연 유리 + 커서 돋보기 배경 -->
+  <div class="intro-glass" aria-hidden="true"></div>
+
+  <header class="top-bar">
+    <div class="top-bar-inner">
+      <div class="brand">
+        <img src="assets/logo.png" alt="Web Poetry" class="brand-logo" />
+        <span class="brand-text">Web Poetry</span>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section id="try-out" class="section section-make">
+      <div class="section-header">
+        <h2>Make your poem</h2>
+        <p>
+          Paste fragments of your group chat and see how they behave as a poem.
+        </p>
+      </div>
+
+      <div class="try-grid">
+        <div class="try-col">
+          <h3>1 · Paste your conversation</h3>
+          <p class="helper">One message per line works best.</p>
+          <div class="language-row">
+            <label for="languageSelect">Language</label>
+            <select id="languageSelect" aria-label="Poem language">
+              <option value="ko" selected>한국어 (Korean)</option>
+              <option value="en">English (US)</option>
+              <option value="zh">中文 (Chinese)</option>
+              <option value="ja">日本語 (Japanese)</option>
+            </select>
+          </div>
+          <textarea
+            id="chatInput"
+            placeholder="Example:&#10;Friend: Should we play or not?&#10;You: Do it or not.&#10;Friend: lololol"
+          ></textarea>
+          <button id="convertBtn" class="btn primary-btn">
+            Convert to poem
+          </button>
+        </div>
+
+        <div class="try-col">
+          <h3>2 · Choose font & export</h3>
+
+          <div class="title-input-row">
+            <label for="poemTitleInput">Title</label>
+            <input
+              type="text"
+              id="poemTitleInput"
+              placeholder="Enter poem title..."
+              class="poem-title-input"
+            />
+          </div>
+
+          <div class="font-picker">
+            <label><input type="radio" name="fontChoice" value="font-a" checked /> Sans</label>
+            <label><input type="radio" name="fontChoice" value="font-b" /> Mono</label>
+            <label><input type="radio" name="fontChoice" value="font-c" /> Serif</label>
+            <label><input type="radio" name="fontChoice" value="font-d" /> Handwritten</label>
+          </div>
+
+          <div id="poemOutputWrapper">
+            <div id="poemOutput" class="poem-output font-a" data-language="ko">
+              <p class="placeholder">Generated poem will appear here.</p>
+            </div>
+          </div>
+
+          <div class="action-row">
+            <button id="exportPngBtn" class="btn ghost-btn">Letter Preview / Print</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="virtual-keyboard-container" id="virtualKeyboardContainer" aria-hidden="true">
+        <div class="virtual-keyboard-header">
+          <strong>Virtual Keyboard</strong>
+          <span class="virtual-keyboard-note">중국어/일본어 선택 시 사용하세요.</span>
+        </div>
+        <div class="virtual-keyboard" id="virtualKeyboard"></div>
+      </div>
+
+      <section class="story-collection" id="storyCollection" aria-live="polite">
+        <div class="story-collection-header">
+          <h3>Saved Story Cards</h3>
+          <p>You can edit it again here.</p>
+        </div>
+        <div class="story-card-grid" id="storyCardGrid"></div>
+      </section>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <p>Web Poetry – KakaoTalk Web Poetry</p>
+  </footer>
+
+  <!-- 하단 고정 PREV -->
+  <button class="prev-fixed make-prev-btn" type="button">PREV</button>
+
+  <script src="script.js"></script>
+</body>
+</html>

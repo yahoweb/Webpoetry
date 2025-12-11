@@ -1,0 +1,1705 @@
+@import url("https://fonts.googleapis.com/css2?family=Roboto+Mono:wght@400;500;700&family=IBM+Plex+Mono:wght@400;500;700&family=Noto+Sans+KR:wght@400;500;700&family=Noto+Sans+JP:wght@400;500;700&family=Noto+Sans+SC:wght@400;500;700&display=swap");
+
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html, body {
+  height: 100%;
+}
+
+body {
+  position: relative;
+  background: #f5f5f5;
+  color: #000000;
+  font-family: "Roboto Mono", "IBM Plex Mono", ui-monospace, monospace;
+  line-height: 1.6;
+  overflow-x: hidden;
+}
+
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -3;
+  background-image: 
+    linear-gradient(rgba(0, 0, 0, 0.03) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(0, 0, 0, 0.03) 1px, transparent 1px);
+  background-size: 24px 24px;
+  pointer-events: none;
+}
+
+/* Header */
+.top-bar {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  background: #ffffff;
+  border-bottom: 2px solid #000000;
+}
+
+.top-bar-inner {
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: 0.9rem 6vw;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 2rem;
+}
+
+.brand {
+  font-size: 0.85rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  font-weight: 700;
+  color: #000000;
+  flex-shrink: 0;
+  order: 1;
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.brand-logo {
+  height: 4rem;
+  width: auto;
+  display: block;
+  object-fit: contain;
+}
+
+.brand-text {
+  display: inline-block;
+}
+
+.header-nav {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+  order: 2;
+}
+
+
+.header-nav-btn {
+  border: 2px solid #000000;
+  background: #ffffff;
+  padding: 0.4rem 0.8rem;
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: #000000;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  font-family: "Roboto Mono", "IBM Plex Mono", ui-monospace, monospace;
+}
+
+.header-nav-btn:hover {
+  background: #00CED1;
+  border-color: #00CED1;
+  color: #000000;
+  transform: translateY(-1px);
+}
+
+.header-nav-btn.active {
+  background: #000000;
+  color: #ffffff;
+  cursor: default;
+}
+
+.header-nav-btn.active:hover {
+  background: #000000;
+  border-color: #000000;
+  color: #ffffff;
+  transform: none;
+}
+
+/* Background */
+.intro-glass {
+  position: fixed;
+  inset: 0;
+  background: #f5f5f5;
+  z-index: -1;
+}
+
+/* Home Page */
+.intro-hero {
+  position: relative;
+  height: calc(100vh - 56px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0 8vw;
+  overflow: hidden;
+  z-index: 1;
+}
+
+.intro-content {
+  position: relative;
+  max-width: 720px;
+  z-index: 1;
+  text-align: center;
+}
+
+.intro-label {
+  font-size: 0.75rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  margin-bottom: 0.8rem;
+  color: #00CED1;
+  font-weight: 700;
+  opacity: 0;
+  animation: fadeInUp 0.4s ease 0.2s forwards;
+}
+
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.intro-title {
+  font-family: "Roboto Mono", "IBM Plex Mono", ui-monospace, monospace;
+  font-size: clamp(2.6rem, 4vw, 3.5rem);
+  font-weight: 700;
+  line-height: 1.2;
+  min-height: 3.1em;
+  margin-bottom: 1.1rem;
+  color: #000000;
+  letter-spacing: -0.02em;
+}
+
+.intro-sub {
+  font-size: 0.95rem;
+  max-width: 520px;
+  margin: 0 auto;
+  color: #333333;
+  line-height: 1.8;
+}
+
+/* Intro Page */
+.intro-page {
+  position: relative;
+  min-height: calc(100vh - 56px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 4rem 6vw;
+  overflow-y: auto;
+}
+
+.intro-page-content {
+  max-width: 1000px;
+  text-align: left;
+  padding: 2rem 0;
+}
+
+/* Friends Grid */
+.friends-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 2rem;
+  margin-top: 3rem;
+}
+
+.friend-card {
+  background: #ffffff;
+  border: 2px solid #000000;
+  overflow: hidden;
+  transition: all 0.2s ease;
+  cursor: default;
+  opacity: 0;
+  transform: translateY(20px);
+  animation: friendCardFade 0.4s ease forwards;
+}
+
+@keyframes friendCardFade {
+  0% {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.friend-card:hover {
+  transform: translateY(-4px);
+  border-color: #00CED1;
+  box-shadow: 0 4px 0 #00CED1;
+}
+
+.friend-image {
+  width: 100%;
+  aspect-ratio: 1;
+  overflow: hidden;
+  background: #f5f5f5;
+  position: relative;
+  border-bottom: 2px solid #000000;
+}
+
+.friend-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: opacity 0.2s ease;
+}
+
+.friend-card:hover .friend-image img {
+  opacity: 0.9;
+}
+
+.friend-placeholder {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 4rem;
+  background: #f5f5f5;
+  color: #999999;
+}
+
+.friend-info {
+  padding: 1.5rem;
+}
+
+.friend-name {
+  font-family: "Roboto Mono", "IBM Plex Mono", ui-monospace, monospace;
+  font-size: 1.4rem;
+  font-weight: 700;
+  margin: 0 0 0.75rem 0;
+  color: #000000;
+  transition: color 0.2s ease;
+}
+
+.friend-card:hover .friend-name {
+  color: #00CED1;
+}
+
+.friend-description {
+  font-size: 0.95rem;
+  line-height: 1.6;
+  color: #333333;
+  margin: 0;
+}
+
+/* Language Select Page */
+.language-select-section {
+  margin-top: 3rem;
+  opacity: 0;
+  animation: fadeInUp 0.4s ease 1.2s forwards;
+}
+
+.language-options {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+  max-width: 400px;
+  margin: 0 auto;
+}
+
+.language-btn:nth-child(1) {
+  animation-delay: 1.4s;
+}
+
+.language-btn:nth-child(2) {
+  animation-delay: 1.6s;
+}
+
+@keyframes buttonFade {
+  0% {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.language-btn {
+  display: flex;
+  align-items: center;
+  gap: 1.2rem;
+  padding: 1.5rem 2rem;
+  border: 2px solid #000000;
+  background: #ffffff;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  text-align: left;
+  width: 100%;
+  position: relative;
+  opacity: 0;
+  transform: translateY(20px);
+  animation: buttonFade 0.4s ease forwards;
+}
+
+.language-btn:hover {
+  border-color: #00CED1;
+  background: #f5f5f5;
+  transform: translateY(-2px);
+  box-shadow: 0 4px 0 #00CED1;
+}
+
+.language-btn:active {
+  transform: translateY(0);
+  box-shadow: 0 2px 0 #00CED1;
+}
+
+.language-flag {
+  font-size: 2.5rem;
+  line-height: 1;
+  display: inline-block;
+}
+
+.language-name {
+  font-family: "Roboto Mono", "IBM Plex Mono", ui-monospace, monospace;
+  font-size: 1.3rem;
+  font-weight: 700;
+  color: #000000;
+  display: block;
+  transition: color 0.2s ease;
+}
+
+.language-btn:hover .language-name {
+  color: #00CED1;
+}
+
+.language-name-en {
+  font-size: 0.9rem;
+  color: #666666;
+  display: block;
+  margin-top: 0.2rem;
+  font-weight: 400;
+  transition: color 0.2s ease;
+}
+
+.language-btn:hover .language-name-en {
+  color: #00CED1;
+}
+
+.intro-section {
+  margin-bottom: 4rem;
+  text-align: center;
+  position: relative;
+}
+
+.intro-title-large {
+  font-family: "Roboto Mono", "IBM Plex Mono", ui-monospace, monospace;
+  font-size: clamp(2.2rem, 4.5vw, 3.2rem);
+  font-weight: 700;
+  line-height: 1.2;
+  margin-top: 0.8rem;
+  color: #000000;
+  opacity: 0;
+  transform: translateY(20px);
+  animation: fadeInUp 0.4s ease 0.4s forwards;
+  letter-spacing: -0.02em;
+}
+
+.intro-text-section {
+  display: flex;
+  flex-direction: column;
+  gap: 3rem;
+}
+
+.intro-paragraph {
+  opacity: 0;
+  transform: translateY(20px);
+  animation: fadeInUp 0.6s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+}
+
+.intro-paragraph:nth-child(1) {
+  animation-delay: 0.6s;
+}
+
+.intro-paragraph:nth-child(2) {
+  animation-delay: 0.8s;
+}
+
+.intro-paragraph:nth-child(3) {
+  animation-delay: 1s;
+}
+
+.intro-paragraph h2 {
+  font-family: "Roboto Mono", "IBM Plex Mono", ui-monospace, monospace;
+  font-size: clamp(1.4rem, 2.5vw, 1.8rem);
+  font-weight: 700;
+  margin-bottom: 1rem;
+  color: #000000;
+  line-height: 1.3;
+  transition: color 0.2s ease;
+  cursor: default;
+}
+
+.intro-paragraph:hover h2 {
+  color: #00CED1;
+}
+
+.intro-paragraph p {
+  font-size: 1rem;
+  line-height: 1.8;
+  color: #333333;
+  transition: all 0.2s ease;
+  padding: 1rem;
+  background: #ffffff;
+  border: 2px solid #000000;
+}
+
+.intro-paragraph:hover p {
+  border-color: #00CED1;
+}
+
+/* Poem Page */
+.poem-page {
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: 3rem 6vw 4rem;
+  min-height: calc(100vh - 56px);
+  position: relative;
+}
+
+.poem-media-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 1.8rem;
+  margin-top: 3.2rem;
+}
+
+.poem-media-item {
+  position: relative;
+  overflow: hidden;
+  background: #ffffff;
+  border: 2px solid #000000;
+  cursor: pointer;
+  outline: none;
+  transition: all 0.2s ease;
+}
+
+.poem-media-item:hover {
+  transform: translateY(-4px);
+  border-color: #00CED1;
+  box-shadow: 0 4px 0 #00CED1;
+}
+
+.poem-media-item:active {
+  transform: translateY(-2px);
+}
+
+.poem-media-item:focus {
+  outline: 2px solid #00CED1;
+  outline-offset: 2px;
+}
+
+.poem-media-item img {
+  width: 100%;
+  height: 100%;
+  display: block;
+  object-fit: cover;
+  transition: opacity 0.2s ease;
+}
+
+.poem-media-item figcaption {
+  position: absolute;
+  inset: 16px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  font-family: "Roboto Mono", "IBM Plex Mono", ui-monospace, monospace;
+  font-size: 1.05rem;
+  font-weight: 700;
+  line-height: 1.3;
+  letter-spacing: 0.02em;
+  color: #000000;
+  background: #ffffff;
+  border: 2px solid #000000;
+  opacity: 0;
+  transition: opacity 0.2s ease;
+  pointer-events: none;
+}
+
+.poem-media-item:hover img,
+.poem-media-item:focus-within img {
+  opacity: 0.3;
+}
+
+.poem-media-item:hover figcaption,
+.poem-media-item:focus-within figcaption {
+  opacity: 1;
+}
+
+/* KakaoTalk Style Modal */
+.poem-modal {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.7);
+  display: none;
+  align-items: center;
+  justify-content: center;
+  z-index: 40;
+  opacity: 0;
+  transition: opacity 0.2s ease;
+}
+
+.poem-modal.is-open {
+  display: flex;
+  opacity: 1;
+}
+
+.poem-modal-inner.kakaotalk-chat {
+  width: 100%;
+  max-width: 480px;
+  height: 90vh;
+  max-height: 800px;
+  background: #ffffff;
+  border: 2px solid #000000;
+  padding: 0;
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  transform: translateY(20px);
+  opacity: 0;
+  transition: transform 0.2s ease, opacity 0.2s ease;
+}
+
+.poem-modal.is-open .poem-modal-inner {
+  transform: translateY(0);
+  opacity: 1;
+}
+
+/* Chat Header */
+.chat-header {
+  background: #ffffff;
+  padding: 1rem 1.2rem;
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  border-bottom: 2px solid #000000;
+  position: sticky;
+  top: 0;
+  z-index: 10;
+}
+
+.poem-modal-close {
+  border: 2px solid #000000;
+  background: #ffffff;
+  font-size: 1.2rem;
+  cursor: pointer;
+  padding: 0.25rem 0.5rem;
+  width: auto;
+  height: auto;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #000000;
+  transition: all 0.2s ease;
+  font-weight: 700;
+}
+
+.poem-modal-close:hover {
+  background: #00CED1;
+  border-color: #00CED1;
+  color: #ffffff;
+}
+
+.chat-header-info {
+  flex: 1;
+}
+
+.chat-header-title {
+  font-family: "Roboto Mono", "IBM Plex Mono", ui-monospace, monospace;
+  font-size: 1.1rem;
+  font-weight: 700;
+  margin: 0;
+  color: #000000;
+}
+
+.chat-header-subtitle {
+  font-size: 0.75rem;
+  color: #666666;
+  display: block;
+  margin-top: 0.15rem;
+  font-family: "Roboto Mono", "IBM Plex Mono", ui-monospace, monospace;
+}
+
+/* Chat Body */
+.chat-body {
+  flex: 1;
+  overflow-y: auto;
+  padding: 1.5rem 1rem;
+  display: flex;
+  flex-direction: column;
+  background: #ffffff;
+}
+
+.chat-body::-webkit-scrollbar {
+  width: 4px;
+}
+
+.chat-body::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.chat-body::-webkit-scrollbar-thumb {
+  background: rgba(0, 0, 0, 0.1);
+  border-radius: 2px;
+}
+
+.chat-messages {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  margin-top: auto;
+}
+
+.chat-message {
+  display: flex;
+  justify-content: flex-start;
+  opacity: 0;
+  transform: translateY(10px);
+  animation: messageAppear 0.2s ease forwards;
+}
+
+.chat-message.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.chat-message.typing {
+  animation: typing 1.2s ease-in-out infinite;
+}
+
+@keyframes messageAppear {
+  0% {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes typing {
+  0%, 100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.6;
+  }
+}
+
+.chat-bubble {
+  background: #ffffff;
+  padding: 0.85rem 1.1rem;
+  border: 2px solid #000000;
+  max-width: 75%;
+  word-wrap: break-word;
+  position: relative;
+  animation: bubbleFade 0.2s ease forwards;
+}
+
+@keyframes bubbleFade {
+  0% {
+    opacity: 0;
+    transform: translateY(5px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.chat-text {
+  font-family: "Roboto Mono", "IBM Plex Mono", ui-monospace, monospace;
+  font-size: 0.95rem;
+  line-height: 1.6;
+  color: #000000;
+  display: inline-block;
+}
+
+.typing-indicator {
+  display: inline-block;
+  width: 2px;
+  height: 1.2em;
+  background: #000;
+  margin-left: 2px;
+  animation: blink 0.8s infinite;
+  vertical-align: baseline;
+}
+
+@keyframes blink {
+  0%, 49% {
+    opacity: 1;
+  }
+  50%, 100% {
+    opacity: 0;
+  }
+}
+
+/* Make Page */
+.section {
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: 3rem 6vw 4rem;
+}
+
+.section-header {
+  margin-bottom: 3rem;
+  text-align: center;
+  opacity: 0;
+  transform: translateY(20px);
+  animation: fadeInUp 0.4s ease 0.2s forwards;
+}
+
+.section-header h2 {
+  font-family: "Roboto Mono", "IBM Plex Mono", ui-monospace, monospace;
+  font-size: clamp(2rem, 4vw, 2.8rem);
+  font-weight: 700;
+  margin-bottom: 0.8rem;
+  color: #000000;
+  letter-spacing: -0.02em;
+}
+
+.section-header p {
+  font-size: 1rem;
+  color: #333333;
+  max-width: 600px;
+  margin: 0 auto;
+  line-height: 1.6;
+}
+
+.try-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, 1.2fr);
+  gap: 2.5rem;
+  margin-top: 2rem;
+}
+
+.try-col {
+  background: #ffffff;
+  border: 2px solid #000000;
+  padding: 2rem;
+  transition: all 0.2s ease;
+  opacity: 0;
+  transform: translateY(20px);
+  animation: fadeInUp 0.4s ease forwards;
+}
+
+.try-col:nth-child(1) {
+  animation-delay: 0.4s;
+}
+
+.try-col:nth-child(2) {
+  animation-delay: 0.6s;
+}
+
+.try-col:hover {
+  transform: translateY(-4px);
+  border-color: #00CED1;
+  box-shadow: 0 4px 0 #00CED1;
+}
+
+.try-col h3 {
+  font-family: "Roboto Mono", "IBM Plex Mono", ui-monospace, monospace;
+  font-size: 1.1rem;
+  font-weight: 700;
+  text-transform: none;
+  letter-spacing: 0.02em;
+  margin-bottom: 0.8rem;
+  color: #000000;
+}
+
+.helper {
+  font-size: 0.9rem;
+  color: #666666;
+  margin-bottom: 1rem;
+  font-weight: 400;
+  padding: 0.5rem 0.8rem;
+  background: #f5f5f5;
+  border: 2px solid #000000;
+  display: inline-block;
+}
+
+.title-input-row {
+  margin: 1.5rem 0 1.8rem;
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  padding: 0.8rem 1rem;
+  background: #ffffff;
+  border: 2px solid #000000;
+}
+
+.title-input-row label {
+  font-family: "Roboto Mono", "IBM Plex Mono", ui-monospace, monospace;
+  font-size: 0.9rem;
+  font-weight: 700;
+  text-transform: none;
+  letter-spacing: 0.02em;
+  color: #000000;
+  flex-shrink: 0;
+}
+
+.poem-title-input {
+  flex: 1;
+  border: 2px solid #000000;
+  padding: 0.5rem 1rem;
+  background: #ffffff;
+  font-size: 0.9rem;
+  font-family: "Roboto Mono", "IBM Plex Mono", ui-monospace, monospace;
+  font-weight: 400;
+  color: #000000;
+  transition: all 0.2s ease;
+}
+
+.poem-title-input:focus {
+  outline: none;
+  border-color: #00CED1;
+  box-shadow: 0 0 0 2px #00CED1;
+}
+
+.poem-title-input::placeholder {
+  color: #999999;
+}
+
+.language-row {
+  margin: 1.5rem 0 1.8rem;
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  padding: 0.8rem 1rem;
+  background: #ffffff;
+  border: 2px solid #000000;
+}
+
+.language-row label {
+  font-family: "Roboto Mono", "IBM Plex Mono", ui-monospace, monospace;
+  font-size: 0.9rem;
+  font-weight: 700;
+  text-transform: none;
+  letter-spacing: 0.02em;
+  color: #000000;
+}
+
+.language-row select {
+  border: 2px solid #000000;
+  padding: 0.5rem 1.2rem;
+  background: #ffffff;
+  font-size: 0.9rem;
+  font-family: "Roboto Mono", "IBM Plex Mono", ui-monospace, monospace;
+  font-weight: 400;
+  color: #000000;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.language-row select:hover {
+  border-color: #00CED1;
+  background: #f5f5f5;
+}
+
+.language-row select:focus {
+  outline: none;
+  border-color: #00CED1;
+  box-shadow: 0 0 0 2px #00CED1;
+}
+
+textarea#chatInput {
+  width: 100%;
+  min-height: 240px;
+  border: 2px solid #000000;
+  background: #ffffff;
+  color: #000000;
+  padding: 1.2rem 1rem;
+  font-family: "IBM Plex Mono", "Roboto Mono", ui-monospace, monospace;
+  font-size: 0.9rem;
+  line-height: 1.6;
+  transition: all 0.2s ease;
+}
+
+textarea#chatInput:focus {
+  outline: none;
+  border-color: #00CED1;
+  box-shadow: 0 0 0 2px #00CED1;
+}
+
+textarea#chatInput::placeholder {
+  color: #999999;
+  font-weight: 400;
+}
+
+.btn {
+  margin-top: 0.9rem;
+  border: 2px solid #000000;
+  padding: 0.5rem 1.5rem;
+  font-size: 0.9rem;
+  font-weight: 700;
+  cursor: pointer;
+  background: #ffffff;
+  color: #000000;
+  transition: all 0.2s ease;
+  font-family: "Roboto Mono", "IBM Plex Mono", ui-monospace, monospace;
+}
+
+.btn:hover {
+  background: #00CED1;
+  border-color: #00CED1;
+  color: #ffffff;
+  transform: translateY(-2px);
+  box-shadow: 0 4px 0 #000000;
+}
+
+.btn:active {
+  transform: translateY(0);
+  box-shadow: 0 2px 0 #000000;
+}
+
+.primary-btn {
+  background: #000000;
+  color: #ffffff;
+  border-color: #000000;
+}
+
+.primary-btn:hover {
+  background: #00CED1;
+  border-color: #00CED1;
+  color: #000000;
+}
+
+.ghost-btn {
+  background: #ffffff;
+  color: #000000;
+}
+
+.font-picker {
+  margin: 1rem 0 1.5rem;
+  border-top: 2px solid #000000;
+  padding-top: 1rem;
+  font-size: 0.9rem;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+}
+
+.font-picker label {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.5rem 1rem;
+  background: #ffffff;
+  border: 2px solid #000000;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  font-weight: 400;
+  color: #000000;
+  font-family: "Roboto Mono", "IBM Plex Mono", ui-monospace, monospace;
+}
+
+.font-picker label:hover {
+  background: #f5f5f5;
+  border-color: #00CED1;
+}
+
+.font-picker input[type="radio"]:checked + *,
+.font-picker label:has(input[type="radio"]:checked) {
+  background: #000000;
+  border-color: #000000;
+  color: #ffffff;
+  font-weight: 700;
+}
+
+.font-picker input[type="radio"] {
+  margin: 0;
+  cursor: pointer;
+  accent-color: #00CED1;
+}
+
+#poemOutputWrapper {
+  border: 2px solid #000000;
+  background: #ffffff;
+  padding: 1.8rem 1.5rem;
+  min-height: 280px;
+  transition: all 0.2s ease;
+  position: relative;
+  overflow: hidden;
+  text-align: center;
+}
+
+#poemOutputWrapper:hover {
+  border-color: #00CED1;
+  box-shadow: 0 0 0 2px #00CED1;
+}
+
+#poemOutput {
+  text-align: center;
+}
+
+#poemOutput .poem-title {
+  font-family: "Roboto Mono", "IBM Plex Mono", ui-monospace, monospace;
+  font-size: 1.4rem;
+  font-weight: 700;
+  margin: 0 0 1.5rem 0;
+  color: #000000;
+  text-align: center;
+  letter-spacing: 0.02em;
+}
+
+#poemOutput p {
+  margin: 0.2rem 0;
+  font-size: 0.9rem;
+  text-align: center;
+}
+
+#poemOutput .placeholder {
+  opacity: 0.6;
+}
+
+.poem-output.font-a,
+#poemOutput.font-a {
+  font-family: "Inter", system-ui, sans-serif !important;
+}
+
+.poem-output.font-b,
+#poemOutput.font-b {
+  font-family: "IBM Plex Mono", ui-monospace !important;
+}
+
+.poem-output.font-c,
+#poemOutput.font-c {
+  font-family: "Playfair Display", serif !important;
+}
+
+.poem-output.font-d,
+#poemOutput.font-d {
+  font-family: "Comic Sans MS", "Comic Sans", system-ui, sans-serif !important;
+}
+
+.action-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.8rem;
+  margin-top: 0.9rem;
+}
+
+.virtual-keyboard-container {
+  margin-top: 2rem;
+  padding: 1.5rem 1.8rem;
+  border: 2px solid #000000;
+  background: #ffffff;
+  display: none;
+  animation: fadeInUp 0.4s ease;
+}
+
+.virtual-keyboard-container.is-visible {
+  display: block;
+}
+
+.virtual-keyboard-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 0.9rem;
+}
+
+.virtual-keyboard-header strong {
+  font-size: 0.85rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.virtual-keyboard-note {
+  font-size: 0.8rem;
+  opacity: 0.65;
+}
+
+.virtual-keyboard {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(44px, 1fr));
+  gap: 0.45rem;
+}
+
+.virtual-keyboard button {
+  border: 2px solid #000000;
+  background: #ffffff;
+  font-size: 1.05rem;
+  font-weight: 400;
+  padding: 0.5rem;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  color: #000000;
+  font-family: "Roboto Mono", "IBM Plex Mono", ui-monospace, monospace;
+}
+
+.virtual-keyboard button:hover,
+.virtual-keyboard button:focus {
+  transform: translateY(-2px);
+  border-color: #00CED1;
+  background: #f5f5f5;
+  box-shadow: 0 2px 0 #00CED1;
+}
+
+.virtual-keyboard button:active {
+  transform: translateY(0);
+}
+
+.virtual-keyboard button[data-action="space"] {
+  grid-column: span 2;
+  font-size: 0.85rem;
+  letter-spacing: 0.16em;
+}
+
+.virtual-keyboard button[data-action="backspace"] {
+  font-size: 0.85rem;
+  letter-spacing: 0.18em;
+}
+
+#poemOutput[data-language="ko"] {
+  font-family: "Noto Sans KR", "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+}
+
+#poemOutput[data-language="en"] {
+  font-family: "Inter", system-ui, sans-serif;
+}
+
+#poemOutput[data-language="zh"] {
+  font-family: "Noto Sans SC", "PingFang SC", "Microsoft YaHei", sans-serif;
+}
+
+#poemOutput[data-language="ja"] {
+  font-family: "Noto Sans JP", "Hiragino Kaku Gothic ProN", "Yu Gothic", sans-serif;
+}
+
+.story-collection {
+  margin-top: 4rem;
+  border-top: 2px solid #000000;
+  padding-top: 3rem;
+  opacity: 0;
+  animation: fadeInUp 0.4s ease 0.8s forwards;
+}
+
+.story-collection-header {
+  text-align: center;
+  margin-bottom: 2rem;
+}
+
+.story-collection-header h3 {
+  font-family: "Roboto Mono", "IBM Plex Mono", ui-monospace, monospace;
+  font-size: clamp(1.3rem, 2.5vw, 1.8rem);
+  font-weight: 700;
+  margin-bottom: 0.6rem;
+  color: #000000;
+  text-transform: none;
+  letter-spacing: 0.02em;
+}
+
+.story-collection-header p {
+  font-size: 1rem;
+  color: #333333;
+  margin-bottom: 1.5rem;
+}
+
+.story-card-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+  gap: 1.5rem;
+}
+
+.story-card {
+  border: 2px solid #000000;
+  background: #ffffff;
+  padding: 1.3rem 1.4rem 1.5rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  min-height: 200px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  position: relative;
+}
+
+.story-card:hover {
+  transform: translateY(-4px);
+  border-color: #00CED1;
+  box-shadow: 0 4px 0 #00CED1;
+}
+
+.story-card-title {
+  font-family: "Roboto Mono", "IBM Plex Mono", ui-monospace, monospace;
+  font-size: 1.1rem;
+  margin-bottom: 0.8rem;
+  font-weight: 700;
+  color: #000000;
+  transition: color 0.2s ease;
+}
+
+.story-card:hover .story-card-title {
+  color: #00CED1;
+}
+
+.story-card-preview {
+  font-size: 0.9rem;
+  line-height: 1.6;
+  color: #333333;
+  flex: 1;
+  white-space: pre-line;
+  font-family: "Roboto Mono", "IBM Plex Mono", ui-monospace, monospace;
+}
+
+.story-card-meta {
+  margin-top: 1rem;
+  font-size: 0.75rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: #666666;
+  font-weight: 400;
+  font-family: "Roboto Mono", "IBM Plex Mono", ui-monospace, monospace;
+}
+
+.story-empty {
+  grid-column: 1 / -1;
+  padding: 2rem;
+  background: #f5f5f5;
+  border: 2px dashed #000000;
+  text-align: center;
+  font-size: 0.95rem;
+  color: #666666;
+}
+
+.footer {
+  text-align: center;
+  font-size: 0.8rem;
+  opacity: 0.6;
+  padding: 2rem 0 3rem;
+}
+
+/* Easter Egg Page - 영화 시작 연출 */
+.easter-egg-dark-bg {
+  position: fixed;
+  inset: 0;
+  background: #f5f5f5;
+  z-index: 10;
+}
+
+.easter-egg-spotlight {
+  display: none;
+}
+
+.easter-egg-container {
+  position: relative;
+  width: 100vw;
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  z-index: 12;
+  overflow: hidden;
+}
+
+.easter-egg-wrapper {
+  position: relative;
+  width: 200px;
+  height: 250px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 3rem;
+}
+
+.easter-egg {
+  position: relative;
+  width: 150px;
+  height: 200px;
+  background: #ffffff;
+  border: 2px solid #000000;
+  border-radius: 50% 50% 50% 50% / 60% 60% 40% 40%;
+  transition: all 0.3s ease;
+  opacity: 1;
+  transform: scale(1);
+}
+
+.easter-egg.breaking {
+  opacity: 0.3;
+  transform: scale(0.95) rotate(2deg);
+  transition: opacity 0.5s ease, transform 0.5s ease;
+}
+
+.egg-top {
+  position: absolute;
+  top: -10px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 60px;
+  height: 40px;
+  background: #ffffff;
+  border: 2px solid #000000;
+  border-radius: 50%;
+}
+
+.egg-crack {
+  position: absolute;
+  background: #000000;
+  opacity: 0;
+  transition: opacity 0.1s ease;
+}
+
+.egg-crack-1 {
+  width: 80px;
+  height: 3px;
+  top: 40%;
+  left: 20%;
+  transform: rotate(25deg);
+  border-radius: 2px;
+}
+
+.egg-crack-2 {
+  width: 60px;
+  height: 3px;
+  top: 55%;
+  left: 30%;
+  transform: rotate(-15deg);
+  border-radius: 2px;
+}
+
+.egg-crack-3 {
+  width: 70px;
+  height: 3px;
+  top: 70%;
+  left: 15%;
+  transform: rotate(45deg);
+  border-radius: 2px;
+}
+
+.easter-egg.cracking .egg-crack {
+  animation: crackAppear 0.3s ease forwards;
+}
+
+.easter-egg.cracking {
+  animation: eggShake 0.08s ease-in-out 25 forwards;
+}
+
+@keyframes eggShake {
+  0%, 100% {
+    transform: translate(0, 0) rotate(0deg) scale(1);
+  }
+  10% {
+    transform: translate(-4px, -3px) rotate(-1.5deg) scale(1.02);
+  }
+  20% {
+    transform: translate(4px, 3px) rotate(1.5deg) scale(0.98);
+  }
+  30% {
+    transform: translate(-3px, 4px) rotate(-1deg) scale(1.01);
+  }
+  40% {
+    transform: translate(3px, -2px) rotate(1deg) scale(0.99);
+  }
+  50% {
+    transform: translate(-2px, 3px) rotate(-0.5deg) scale(1.01);
+  }
+  60% {
+    transform: translate(2px, -3px) rotate(0.5deg) scale(0.98);
+  }
+  70% {
+    transform: translate(-1px, 2px) rotate(-0.3deg) scale(1);
+  }
+  80% {
+    transform: translate(1px, -2px) rotate(0.3deg) scale(1);
+  }
+  90% {
+    transform: translate(0, 0) rotate(0deg) scale(1);
+  }
+}
+
+@keyframes crackAppear {
+  0% {
+    opacity: 0;
+    width: 0;
+  }
+  100% {
+    opacity: 1;
+    width: var(--crack-width);
+  }
+}
+
+.easter-egg.cracking .egg-crack-1 {
+  --crack-width: 80px;
+  animation-delay: 0.2s;
+}
+
+.easter-egg.cracking .egg-crack-2 {
+  --crack-width: 60px;
+  animation-delay: 0.4s;
+}
+
+.easter-egg.cracking .egg-crack-3 {
+  --crack-width: 70px;
+  animation-delay: 0.6s;
+}
+
+.easter-egg-message {
+  position: absolute;
+  bottom: 30%;
+  text-align: center;
+  opacity: 0;
+  transform: translateY(50px);
+  transition: all 1s cubic-bezier(0.34, 1.56, 0.64, 1);
+  z-index: 15;
+}
+
+.easter-egg-message.show {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.easter-egg-title {
+  font-family: "Roboto Mono", "IBM Plex Mono", ui-monospace, monospace;
+  font-size: clamp(2.5rem, 5vw, 4rem);
+  font-weight: 700;
+  color: #000000;
+  margin: 0 0 2rem 0;
+  position: relative;
+  cursor: default;
+  letter-spacing: -0.02em;
+}
+
+.easter-egg-title .message-en,
+.easter-egg-title .message-ko {
+  display: block;
+  transition: opacity 0.4s ease, transform 0.4s ease;
+}
+
+.easter-egg-title .message-ko {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  opacity: 0;
+  transform: translateY(10px);
+}
+
+.easter-egg-title:hover .message-en {
+  opacity: 0;
+  transform: translateY(-10px);
+}
+
+.easter-egg-title:hover .message-ko {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+
+.easter-egg-text {
+  position: relative;
+  min-height: 200px;
+}
+
+.easter-egg-text .message-en,
+.easter-egg-text .message-ko {
+  font-family: "Roboto Mono", "IBM Plex Mono", ui-monospace, monospace;
+  font-size: clamp(1rem, 2vw, 1.3rem);
+  font-weight: 400;
+  color: #000000;
+  line-height: 1.8;
+  margin: 0;
+  transition: opacity 0.4s ease, transform 0.4s ease;
+  display: block;
+}
+
+.easter-egg-text .message-ko {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  opacity: 0;
+  transform: translateY(15px);
+}
+
+.easter-egg-message:hover .message-en {
+  opacity: 0;
+  transform: translateY(-15px);
+}
+
+.easter-egg-message:hover .message-ko {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.easter-egg-nav {
+  z-index: 20;
+}
+
+/* Continue 버튼 */
+.continue-btn {
+  position: fixed;
+  bottom: 8vh;
+  left: 50%;
+  transform: translateX(-50%);
+  background: #000000;
+  color: #ffffff;
+  border: 2px solid #000000;
+  padding: 1rem 2.5rem;
+  font-family: "Roboto Mono", "IBM Plex Mono", ui-monospace, monospace;
+  font-size: 1.1rem;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  position: relative;
+  z-index: 20;
+  text-transform: uppercase;
+}
+
+.continue-btn:hover {
+  transform: translateX(-50%) translateY(-2px);
+  background: #00CED1;
+  border-color: #00CED1;
+  color: #000000;
+  box-shadow: 0 4px 0 #000000;
+}
+
+.continue-btn:active {
+  transform: translateX(-50%) translateY(0);
+  box-shadow: 0 2px 0 #000000;
+}
+
+/* Navigation */
+.next-fixed, .prev-fixed {
+  border: 2px solid #000000;
+  background: #ffffff;
+  font-size: 0.85rem;
+  font-weight: 700;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  cursor: pointer;
+  padding: 0.6rem 1.2rem;
+  z-index: 50;
+  color: #000000;
+  transition: all 0.2s ease;
+  position: relative;
+  font-family: "Roboto Mono", "IBM Plex Mono", ui-monospace, monospace;
+}
+
+.next-fixed {
+  position: fixed;
+  bottom: 4vh;
+  right: 6vw;
+}
+
+.prev-fixed {
+  position: fixed;
+  bottom: 4vh;
+  left: 6vw;
+}
+
+.next-fixed:hover, .prev-fixed:hover {
+  transform: translateY(-2px);
+  background: #00CED1;
+  border-color: #00CED1;
+  color: #000000;
+  box-shadow: 0 4px 0 #000000;
+}
+
+.next-fixed:active, .prev-fixed:active {
+  transform: translateY(0);
+  box-shadow: 0 2px 0 #000000;
+}
+
+/* Responsive */
+@media (max-width: 900px) {
+  .try-grid {
+    grid-template-columns: 1fr;
+  }
+  .section-header {
+    margin-bottom: 2rem;
+  }
+}
+
+@media (max-width: 720px) {
+  .poem-media-grid {
+    grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+    gap: 1.2rem;
+  }
+  .poem-media-item figcaption {
+    inset: 12px;
+    font-size: 0.95rem;
+  }
+}
+
+@media (max-width: 700px) {
+  .intro-page {
+    padding: 3rem 4vw;
+  }
+  .intro-text-section {
+    gap: 2.5rem;
+  }
+  .intro-section {
+    margin-bottom: 3rem;
+  }
+  .friends-grid {
+    grid-template-columns: 1fr;
+    gap: 1.5rem;
+    margin-top: 2rem;
+  }
+  .virtual-keyboard {
+    grid-template-columns: repeat(auto-fit, minmax(36px, 1fr));
+  }
+  .story-card-grid {
+    grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+  }
+}
+
+@media (max-width: 480px) {
+  .friends-grid {
+    gap: 1.2rem;
+  }
+  .friend-info {
+    padding: 1.2rem;
+  }
+  .friend-name {
+    font-size: 1.2rem;
+  }
+  .friend-description {
+    font-size: 0.9rem;
+  }
+}
+
+/* Print */
+@media print {
+  @page {
+    size: Letter;
+    margin: 1in;
+  }
+  body {
+    background: #ffffff;
+    color: #000000;
+  }
+  .top-bar, .section-header, .try-col:first-child, .action-row, .footer {
+    display: none !important;
+  }
+  #poemOutputWrapper {
+    border: none;
+    background: #ffffff;
+    padding: 0;
+    max-width: 600px;
+    margin: 3cm auto 0;
+  }
+  #poemOutput {
+    font-size: 11pt;
+    line-height: 1.5;
+    letter-spacing: 0.01em;
+  }
+}

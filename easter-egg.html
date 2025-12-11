@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Web Poetry – Easter Egg</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="icon" type="image/png" href="assets/logo.png" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- 배경 -->
+  <div class="easter-egg-dark-bg"></div>
+
+  <header class="top-bar">
+    <div class="top-bar-inner">
+      <div class="brand">
+        <img src="assets/logo.png" alt="Web Poetry" class="brand-logo" />
+        <span class="brand-text">Web Poetry</span>
+      </div>
+    </div>
+  </header>
+
+  <main class="easter-egg-container">
+    <!-- 달걀 애니메이션 -->
+    <div class="easter-egg-wrapper">
+      <div class="easter-egg" id="easterEgg">
+        <div class="egg-top"></div>
+        <div class="egg-crack egg-crack-1"></div>
+        <div class="egg-crack egg-crack-2"></div>
+        <div class="egg-crack egg-crack-3"></div>
+      </div>
+    </div>
+
+    <!-- 중앙 문구 -->
+    <div class="easter-egg-message" id="easterEggMessage">
+      <h1 class="easter-egg-title">
+        <span class="message-en">You found it!</span>
+        <span class="message-ko">당신은 이스터에그를 발견하셨습니다!</span>
+      </h1>
+      <div class="easter-egg-text">
+        <p class="message-en">
+          Just as my friends and I have made memories that cannot never exchanged for anything.<br><br>
+          Make a lot of memories with friends, family, and lover and enjoy it without regret
+        </p>
+        <p class="message-ko">
+          저와 제 친구들이 무엇과도 바꿀수없는 소중한 추억을 만들었듯,<br><br>
+          이걸 보는 여러분들도 친구들, 가족, 연인 과 함께 행복한 추억을 만들고<br><br>
+          그 순간을 마음껏 향유하시길 바랍니다.
+        </p>
+      </div>
+    </div>
+
+    <!-- Navigation buttons (숨김, 애니메이션 후 표시) -->
+    <button class="prev-fixed easter-egg-nav" type="button" style="opacity: 0;">PREV</button>
+    <button class="next-fixed easter-egg-nav" type="button" style="opacity: 0;">NEXT</button>
+    <button class="continue-btn easter-egg-nav" type="button" style="opacity: 0;" id="continueBtn">Continue →</button>
+  </main>
+
+  <script src="script.js"></script>
+  <script>
+    // 달걀 깨지는 애니메이션
+    const egg = document.getElementById('easterEgg');
+    const message = document.getElementById('easterEggMessage');
+    const navButtons = document.querySelectorAll('.easter-egg-nav');
+
+    // 페이지 로드 후 애니메이션 시작
+    setTimeout(() => {
+      egg.classList.add('cracking');
+      
+      // 두두두두 흔들림 후 금이 감 (2초 동안 흔들림)
+      setTimeout(() => {
+        egg.classList.add('breaking');
+        
+        // 달걀이 깨진 후 문구 표시
+        setTimeout(() => {
+          message.classList.add('show');
+          
+          // 네비게이션 버튼 표시
+          setTimeout(() => {
+            navButtons.forEach(btn => {
+              btn.style.opacity = '1';
+              btn.style.transition = 'opacity 0.5s ease';
+            });
+            
+            // Continue 버튼 이벤트 리스너 추가
+            const continueBtn = document.getElementById('continueBtn');
+            if (continueBtn) {
+              continueBtn.addEventListener('click', function() {
+                window.location.href = 'intro.html';
+              });
+            }
+          }, 1000);
+        }, 800);
+      }, 2500); // 2.5초 동안 흔들림
+    }, 800); // 초기 딜레이
+  </script>
+</body>
+</html>
+

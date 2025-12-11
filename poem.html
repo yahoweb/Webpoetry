@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Web Poetry – Poems</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="icon" type="image/png" href="assets/logo.png" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- 뿌연 유리 + 커서 돋보기 배경 -->
+  <div class="intro-glass" aria-hidden="true"></div>
+
+  <header class="top-bar">
+    <div class="top-bar-inner">
+      <div class="brand">
+        <img src="assets/logo.png" alt="Web Poetry" class="brand-logo" />
+        <span class="brand-text">Web Poetry</span>
+      </div>
+    </div>
+  </header>
+
+  <main class="poem-page">
+    <!-- 사진/이미지 카드 영역 -->
+    <section class="poem-media-grid" id="poemMediaGrid">
+      <!-- 시 카드들은 JavaScript로 동적으로 생성됩니다 -->
+    </section>
+
+    <!-- 모달: 카카오톡 스타일 채팅 -->
+    <div class="poem-modal" id="poemModal" aria-hidden="true">
+      <div class="poem-modal-inner kakaotalk-chat">
+        <div class="chat-header">
+          <button class="poem-modal-close" type="button">←</button>
+          <div class="chat-header-info">
+            <h2 class="chat-header-title"></h2>
+            <span class="chat-header-subtitle"></span>
+          </div>
+        </div>
+        <div class="chat-body">
+          <div class="chat-messages" id="chatMessages"></div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <p>Web Poetry – KakaoTalk Web Poetry</p>
+  </footer>
+
+  <!-- 하단 고정 PREV/NEXT -->
+  <button class="prev-fixed poem-prev-btn" type="button">PREV</button>
+  <button class="next-fixed poem-next-btn" type="button">NEXT</button>
+
+  <script src="script.js"></script>
+</body>
+</html>
